@@ -38,7 +38,7 @@ The exports are not clean. Distance uses a decimal comma and some figures use a 
 
 - `Fitbit` is the only fact table, one row per date.
 - `Key Measures` holds the calorie, step and floor targets.
-- DAX measures cover average calories, steps, distance, floors and each activity intensity level.
+- DAX measures cover max steps, max and min calories, and the calorie, step and floor targets. The averages shown on the page are implicit aggregations over the date table.
 - Gauges compare daily averages with the targets. The overview shows 11.31K average daily steps against a 12K goal.
 
 ## Getting started
