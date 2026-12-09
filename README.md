@@ -30,15 +30,15 @@ Slicers filter by year and month, and a day-range slider narrows the view to a d
 
 ## Data
 
-`data/CSV/` holds 12 monthly files, 372 daily rows in total. Each row has Date, Calories, Steps, Distance, floors, Minutes_sitting, Minutes_of_slow_activity, Minutes_of_moderate_activity, Minutes_of_intense_activity and Calories_Activity.
+`data/CSV/` holds 12 monthly files, 360 daily rows in total, covering 8 May 2015 to 30 April 2016. February contains one date twice, so the model loads 359 rows after removing duplicates. Each row has Date, Calories, Steps, Distance, floors, Minutes_sitting, Minutes_of_slow_activity, Minutes_of_moderate_activity, Minutes_of_intense_activity and Calories_Activity.
 
 The exports are not clean. Distance uses a decimal comma and some figures use a thousands separator, so the Power Query steps standardize types, rename columns and remove duplicates before load.
 
 ## Model and measures
 
-- `Fitbit` is the only fact table, one row per date.
-- `Key Measures` holds the calorie, step and floor targets.
-- DAX measures cover max steps, max and min calories, and the calorie, step and floor targets. The averages shown on the page are implicit aggregations over the date table.
+- `FitBit` is the only fact table, one row per date.
+- `Key_Measure` is a measure table holding the gauge bounds and the calorie, step and floor targets.
+- The measures hold fixed gauge bounds (minimum and maximum calories, maximum steps), the calorie, step and floor targets, and a total activity minutes sum. The averages shown on the page are implicit aggregations over the date table.
 - Gauges compare daily averages with the targets. The overview shows 11.31K average daily steps against a 12K goal.
 
 ## Getting started
@@ -46,7 +46,7 @@ The exports are not clean. Distance uses a decimal comma and some figures use a 
 1. Clone the repository.
 2. Open [`PowerBI/Fitbit Dashboard.pbix`](PowerBI/Fitbit%20Dashboard.pbix) in Power BI Desktop.
 3. If refresh asks for the source, point the Power Query queries at `data/CSV/`.
-4. Use the year and month slicers and the day-range slider to explore the pages.
+4. Use the year and month slicers and the day-range slider to explore the page.
 
 ## Author
 
